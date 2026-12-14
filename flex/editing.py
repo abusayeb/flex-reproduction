@@ -1,17 +1,20 @@
-# FLEX's three edits (Add, Generalize, Mask), FLEX itself, and the Table 1 baselines.
+# Add, Generalize, Mask, FLEX itself, and the Table 1 baselines.
 import re
-from flex import prompts
+from flex import prompts, prompts_ours
 from flex.features import Feature, feature_per_cell, is_additive, property_of, template_feature
 from flex.world import env_description
 
 class Context:
-    # everything one editing run needs, plus a log of every LLM call
-    def __init__(self, env, llm, scenario, demos=None):
+    # what one edit run needs, plus a log of the LLM calls
+    def __init__(self, env, llm, scenario, demos=None, code='llm'):
+        # code='llm': the LLM writes the feature code, as in the paper. 'template': our checked code
+        self.code = code
         self.env = env
         self.llm = llm
         self.scenario = scenario
         self.demos = demos
         self.log = []
+        self.intent = None  # set by Generalize, used by mask_intent
 
     def prompt_fields(self):
         return {'env': env_description(self.env), 'instruction': self.scenario.instruction,
@@ -44,7 +47,11 @@ def clean_name(text):
     return re.sub(r'[^a-z0-9]+', '_', text.lower()).strip('_')
 
 def make_feature(context, conversation, name):
-    # the LLM writes the feature code; if it crashes or isn't additive, use the template for that property
+    # the LLM writes the code; use the template if it fails
+    if context.code == 'template':
+        feature = template_feature(name, context.env)
+        if feature:
+            return feature
     reply = context.ask('codegen', conversation + [user(prompts.fill(prompts.CODEGEN, feature=name))], feature=name)
     name_match = re.search(r'Feature name:\s*"?([\w\- ]+)"?', reply)
     code_match = re.search(r'```(?:python)?\s*\n(.*?)```', reply, flags=re.S)
@@ -66,7 +73,7 @@ def make_feature(context, conversation, name):
 
 
 def one_per_property(features, context):
-    # if two features measure the same property, keep the first
+    # keep one feature per property
     seen, kept = set(), []
     for f in features:
         key = property_of(f, context.env) or f.name
@@ -76,7 +83,7 @@ def one_per_property(features, context):
     return kept
 
 def features_from_list(context, prompt, reply):
-    # one feature per line of the reply; lines that fail are left out
+    # one feature per line; bad lines are skipped
     features = []
     for line in reply.splitlines():
         name = clean_name(line)
@@ -98,7 +105,7 @@ def add(features, context):
     return one_per_property(features + [feature], context)
 
 def read_renames(reply):
-    # 'old -> new' lines from the Generalize reply, skipping NO CHANGE
+    # read the 'old -> new' lines
     renames = {}
     for line in reply.splitlines():
         if '->' not in line:
@@ -111,6 +118,7 @@ def read_renames(reply):
 
 def generalize(features, context):
     intent = context.ask('intent', [user(prompts.fill(prompts.INTENT, **context.prompt_fields()))])
+    context.intent = intent
     prompt = prompts.fill(prompts.GENERALIZE, features=names(features), intent=intent, **context.prompt_fields())
     reply = context.ask('generalize', [user(prompt)], features=names(features))
     renames = read_renames(reply)
@@ -136,23 +144,42 @@ def mask(features, context):
             kept.append(f)
     return kept
 
+def mask_intent(features, context):
+    # our Mask: judges each feature by the intent, not the exact words (see prompts_ours.py)
+    if context.intent is None:
+        context.intent = context.ask('intent', [user(prompts.fill(prompts.INTENT, **context.prompt_fields()))])
+    kept = []
+    for f in features:
+        prompt = prompts.fill(prompts_ours.MASK_INTENT, features=names(features), feature=f.name,
+                              intent=context.intent, **context.prompt_fields())
+        reply = context.ask('mask', [user(prompt)], features=names(features), feature=f.name)
+        digits = re.findall(r'\b([01])\b', reply)
+        if not digits or digits[-1] == '1':
+            kept.append(f)
+    return kept
+
 def flex(features, context):
     return mask(generalize(add(features, context), context), context)
 
+def flex_intent(features, context):
+    # FLEX with our Mask; not part of the paper's Table 1
+    return mask_intent(generalize(add(features, context), context), context)
+
 def algae(features, context):
-    # simplified ALGAE: Add only, no contrastive demos
+    # ALGAE, simplified: Add only
     return add(features, context)
 
 def mfe(features, context):
-    # list every plausible feature of the scene, then mask
+    # list the scene features, then mask
     prompt = prompts.fill(prompts.MFE_LIST, env=env_description(context.env), features=names(features))
     reply = context.ask('mfe_list', [user(prompt)], features=names(features))
     return mask(one_per_property(features + features_from_list(context, prompt, reply), context), context)
 
 def usf(features, context):
-    # one LLM call writes the whole feature list
+    # the LLM writes the whole list at once
     prompt = prompts.fill(prompts.USF_LIST, **context.prompt_fields())
     reply = context.ask('usf_list', [user(prompt)], features=names(features))
     return one_per_property(features_from_list(context, prompt, reply), context)
 
 METHODS = {'ALGAE': algae, 'MFE': mfe, 'USF': usf, 'FLEX': flex}
+MASKS = {'paper': mask, 'intent': mask_intent}

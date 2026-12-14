@@ -7,6 +7,8 @@ import urllib.request
 from flex.config import CACHE_DIR, LLM_TIMEOUT, OLLAMA_HOST
 from flex.features import distance_feature, goal_feature
 
+THINK_CAP = 7000  # max thinking tokens, robot window only
+
 def post_json(url, payload, headers, tries=5):
     data = json.dumps(payload).encode()
     headers = dict(headers)
@@ -28,7 +30,7 @@ class LLM:
         self.temperature = temperature
         self.cache_file = cache_file
         self.cache = {}
-        self.calls = []  # (tag, came from cache) for every call
+        self.calls = []  # (tag, from cache) per call
         if cache_file and cache_file.exists():
             for line in cache_file.read_text().splitlines():
                 record = json.loads(line)
@@ -37,13 +39,17 @@ class LLM:
             print(f'  No saved replies for {self.name}: asking the model, replies go to {cache_file.name}')
 
     def chat(self, messages, tag='', info=None):
-        # the cache key is a hash of the model, temperature and messages
+        # cache key: hash of model, temperature, messages
         text = json.dumps([self.name, self.temperature, 0, messages], sort_keys=True)
+        variant = self.cache_variant(tag)
+        if variant:  # keep different settings apart
+            text = json.dumps([self.name, self.temperature, 0, messages, variant], sort_keys=True)
         key = hashlib.sha256(text.encode()).hexdigest()
         if key in self.cache:
             self.calls.append((tag, True))
             return self.cache[key]
 
+        self.tag = tag  # which FLEX step is asking
         reply = self.reply(messages)
         self.calls.append((tag, False))
         self.cache[key] = reply
@@ -54,15 +60,25 @@ class LLM:
                 f.write(json.dumps(record) + '\n')
         return reply
 
+    def cache_variant(self, tag):
+        return None  # same key as in the report
+
 class Ollama(LLM):
     def __init__(self, model, **kwargs):
         self.model = model
         self.name = f'ollama:{model}'
         self.checked = False
+        # None: the model's default, as in the report. The robot window sets it
+        self.think_for = None
         super().__init__(**kwargs)
 
+    def cache_variant(self, tag):
+        if self.think_for is None:
+            return None
+        return 'think' if tag in self.think_for else 'no-think'
+
     def check_server(self):
-        # stop with a clear message; otherwise every failed call would be counted as an LLM error
+        # stop clearly, so it isn't counted as an LLM error
         try:
             with urllib.request.urlopen(f'{OLLAMA_HOST}/api/tags', timeout=10) as response:
                 models = [m['name'] for m in json.loads(response.read())['models']]
@@ -79,7 +95,20 @@ class Ollama(LLM):
             self.check_server()
         payload = {'model': self.model, 'messages': messages, 'stream': False,
                    'options': {'temperature': self.temperature}}
-        return post_json(f'{OLLAMA_HOST}/api/chat', payload, {})['message']['content']
+        if self.think_for is None:
+            return post_json(f'{OLLAMA_HOST}/api/chat', payload, {})['message']['content']
+        # Gemma can think forever, so cap it and retry without thinking
+        payload['keep_alive'] = '30m'
+        payload['think'] = getattr(self, 'tag', '') in self.think_for
+        if payload['think']:
+            payload['options']['num_predict'] = THINK_CAP
+            answer = post_json(f'{OLLAMA_HOST}/api/chat', payload, {}, tries=2)
+            if answer.get('done_reason') != 'length' and answer['message']['content'].strip():
+                return answer['message']['content']
+            print('  (the model thought too long without answering; asking again without thinking)', flush=True)
+            payload['think'] = False
+            del payload['options']['num_predict']
+        return post_json(f'{OLLAMA_HOST}/api/chat', payload, {}, tries=2)['message']['content']
 
 class OpenAI(LLM):
     def __init__(self, model, **kwargs):
@@ -94,7 +123,7 @@ class OpenAI(LLM):
         return answer['choices'][0]['message']['content']
 
 class Oracle(LLM):
-    # always gives the edit the scenario expects, so it is an upper bound, not a result
+    # always gives the expected edit (an upper bound)
     name = 'oracle'
 
     def __init__(self, overgeneralize=False, **kwargs):
@@ -102,7 +131,7 @@ class Oracle(LLM):
         super().__init__(**kwargs)
 
     def chat(self, messages, tag='', info=None):
-        # never cached: two scenarios can send the same prompt but expect different edits
+        # not cached: the same prompt can expect different edits
         self.calls.append((tag, False))
         scenario = info['scenario']
         features = info.get('features', [])
@@ -151,7 +180,7 @@ class Oracle(LLM):
         raise ValueError(tag)
 
 def make_llm(spec, temperature=0.0):
-    # spec: 'oracle', 'oracle:overgeneralize', 'ollama:<model>' or 'openai:<model>'
+    # spec: oracle, oracle:overgeneralize, ollama:<model> or openai:<model>
     if spec == 'oracle':
         return Oracle(temperature=temperature)
     if spec == 'oracle:overgeneralize':

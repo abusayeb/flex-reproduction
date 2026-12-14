@@ -11,7 +11,7 @@ def draw_objects(ax, env, truth):
     for object_type, properties, positions in list_objects(env):
         color = OBJECT_COLORS.get(object_type, '#555555')
         for x, y in positions:
-            # shade the cap radius around the objects the true reward avoids
+            # shade around the objects to avoid
             if truth in properties or truth == object_type:
                 ax.add_patch(Circle((x, y), DISTANCE_CAP, color=color, alpha=0.08, lw=0))
             ax.add_patch(Circle((x, y), DISTANCE_CAP, fill=False, ls='--', lw=0.8, color=color, alpha=0.5))
@@ -36,7 +36,7 @@ def draw_layout(ax, env, paths, title, truth):
 
     for i, (path, label, color, style) in enumerate(paths):
         xy = np.array([index_to_cell(cell) for cell in path], float)
-        offset = (i - (len(paths) - 1) / 2) * 0.1  # so overlapping paths stay visible
+        offset = (i - (len(paths) - 1) / 2) * 0.1  # keep overlapping paths visible
         ax.plot(xy[:, 0] + offset, xy[:, 1] + offset, style, color=color, lw=3, alpha=0.9, label=label, zorder=7)
 
     ax.set_xlim(-0.5, GRID_SIZE - 0.5)

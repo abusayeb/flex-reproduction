@@ -1,0 +1,1754 @@
+[
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 0,
+  "method": "before",
+  "score": 0.9014043353451998,
+  "transfer": 0.8333161890507598,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.8174
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 0,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.0122,
+   6.8227
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 1,
+  "method": "before",
+  "score": 0.5957394957233084,
+  "transfer": 0.8143322987965179,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.1273
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 1,
+  "method": "FLEX",
+  "score": 1.0000000000000004,
+  "transfer": 0.9999999999999997,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.1355,
+   8.0274
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 2,
+  "method": "before",
+  "score": 0.6747051486914791,
+  "transfer": 0.765452136559357,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.1111
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 2,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.0556,
+   8.7621
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 3,
+  "method": "before",
+  "score": 0.9957242281043704,
+  "transfer": 0.7608244194428555,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.8568
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 3,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 0.9972211521104938,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9675,
+   14.466
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 4,
+  "method": "before",
+  "score": 0.6639078273589077,
+  "transfer": 0.8223330190973338,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.0519
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add Only",
+  "seed": 4,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 1.0000000000000002,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.8933,
+   7.2248
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 0,
+  "method": "before",
+  "score": 0.9724785606081848,
+  "transfer": 0.9521302045868122,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.766,
+   6.603
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 0,
+  "method": "FLEX",
+  "score": 0.8642316762755107,
+  "transfer": 0.8333161890507598,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.6437
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 1,
+  "method": "before",
+  "score": 1.0000000000000002,
+  "transfer": 0.8535715779609359,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.6893,
+   4.1349
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 1,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 0.9999999999999997,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9848,
+   7.1878
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 2,
+  "method": "before",
+  "score": 1.0,
+  "transfer": 0.7910156213216563,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -1.2902,
+   6.7997
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 2,
+  "method": "FLEX",
+  "score": 0.7229828888411745,
+  "transfer": 0.765452136559357,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.131
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 3,
+  "method": "before",
+  "score": 0.66884037128596,
+  "transfer": 0.7945201233284782,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.1091,
+   10.4365
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 3,
+  "method": "FLEX",
+  "score": 0.6442212120682711,
+  "transfer": 0.7608244194428555,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.0913
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 4,
+  "method": "before",
+  "score": 0.7421381395331238,
+  "transfer": 0.9603011174555411,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.452,
+   1.8494
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Gen. Only",
+  "seed": 4,
+  "method": "FLEX",
+  "score": 0.5821961648354824,
+  "transfer": 0.8223330190973338,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.1158
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 0,
+  "method": "before",
+  "score": 1.0000000000000002,
+  "transfer": 0.9521302045868122,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -1.0123,
+   2.9523,
+   3.8135
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 0,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.0122,
+   6.8227
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 1,
+  "method": "before",
+  "score": 1.0000000000000004,
+  "transfer": 0.8535715779609359,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -1.1308,
+   8.0058,
+   -0.0341
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 1,
+  "method": "FLEX",
+  "score": 1.0000000000000004,
+  "transfer": 0.9999999999999997,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.1355,
+   8.0274
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 2,
+  "method": "before",
+  "score": 1.0,
+  "transfer": 0.7655846152700431,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -1.0056,
+   9.182,
+   -0.3507
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 2,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.0556,
+   8.7621
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 3,
+  "method": "before",
+  "score": 1.0,
+  "transfer": 0.7752479779498264,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.8474,
+   15.6648,
+   0.2132
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 3,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 0.9972211521104938,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9675,
+   14.466
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 4,
+  "method": "before",
+  "score": 1.0000000000000002,
+  "transfer": 0.9603011174555411,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.8912,
+   7.295,
+   0.0759
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask Only",
+  "seed": 4,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 1.0000000000000002,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.8933,
+   7.2248
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 0,
+  "method": "before",
+  "score": 0.9724785606081848,
+  "transfer": 0.9521302045868122,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.7636,
+   5.5985
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 0,
+  "method": "FLEX",
+  "score": 0.999738974734319,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9419,
+   5.1541
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_fridge",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 1,
+  "method": "before",
+  "score": 0.6618498462426318,
+  "transfer": 0.9098454721889073,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.2161,
+   1.474
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 1,
+  "method": "FLEX",
+  "score": 0.5574192127604183,
+  "transfer": 0.8143322987965179,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.1119
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_fridge",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 2,
+  "method": "before",
+  "score": 0.7054116255251646,
+  "transfer": 0.26087003662495606,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.256,
+   0.2955
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 2,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.3543,
+   10.8397
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_fridge",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 3,
+  "method": "before",
+  "score": 0.9350110185786761,
+  "transfer": 0.7385329351000132,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.1034,
+   -0.1462
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 3,
+  "method": "FLEX",
+  "score": 0.66884037128596,
+  "transfer": 0.7945201233284782,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.1091,
+   10.4365
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_fridge",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 4,
+  "method": "before",
+  "score": 0.9999999999999996,
+  "transfer": 0.8141171004734014,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.9107,
+   12.1144
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Gen.",
+  "seed": 4,
+  "method": "FLEX",
+  "score": 0.9999999999999996,
+  "transfer": 1.0000000000000002,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.8519,
+   7.431
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_fridge",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 0,
+  "method": "before",
+  "score": 1.0000000000000002,
+  "transfer": 0.9521302045868122,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -1.0124,
+   5.6927
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 0,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.0122,
+   6.8227
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 1,
+  "method": "before",
+  "score": 0.7785745996570318,
+  "transfer": 0.9149978595596879,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.1426,
+   0.5975
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 1,
+  "method": "FLEX",
+  "score": 1.0000000000000004,
+  "transfer": 0.9999999999999997,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.1355,
+   8.0274
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 2,
+  "method": "before",
+  "score": 0.6868397578801466,
+  "transfer": 0.765452136559357,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.1639,
+   0.1284
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 2,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.0556,
+   8.7621
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 3,
+  "method": "before",
+  "score": 0.9990553203561772,
+  "transfer": 0.7945201233284782,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -1.1127,
+   -0.353
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 3,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 0.7945201233284782,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9675,
+   14.466
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 4,
+  "method": "before",
+  "score": 0.8702233489979656,
+  "transfer": 0.8141171004734014,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.1383,
+   0.4455
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Add+Mask",
+  "seed": 4,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 1.0000000000000002,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.8933,
+   7.2248
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 0,
+  "method": "before",
+  "score": 0.9724785606081848,
+  "transfer": 0.9160509692904726,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.7633,
+   2.9059,
+   3.7577
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 0,
+  "method": "FLEX",
+  "score": 0.999738974734319,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9419,
+   5.1541
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 1,
+  "method": "before",
+  "score": 0.956985944945329,
+  "transfer": 0.9916985950864501,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.7218,
+   4.0858,
+   2.978
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 1,
+  "method": "FLEX",
+  "score": 1.0000000000000002,
+  "transfer": 0.9999999999999997,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9848,
+   7.1878
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 2,
+  "method": "before",
+  "score": 1.0,
+  "transfer": 0.7910156213216563,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -1.6478,
+   6.8079,
+   0.5108
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 2,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.3543,
+   10.8397
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 3,
+  "method": "before",
+  "score": 0.62797766959253,
+  "transfer": 0.7752479779498264,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.1068,
+   10.8007,
+   0.0329
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 3,
+  "method": "FLEX",
+  "score": 0.9999999999999996,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9452,
+   8.9763
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 4,
+  "method": "before",
+  "score": 0.9999999999999996,
+  "transfer": 0.8141171004734014,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.8639,
+   2.7996,
+   4.525
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "Mask+Gen.",
+  "seed": 4,
+  "method": "FLEX",
+  "score": 0.7421381395331238,
+  "transfer": 0.9603011174555411,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.452,
+   1.8494
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 0,
+  "method": "before",
+  "score": 0.9724785606081848,
+  "transfer": 0.9521302045868122,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.7636,
+   5.5985
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 0,
+  "method": "FLEX",
+  "score": 0.999738974734319,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.9419,
+   5.1541
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 1,
+  "method": "before",
+  "score": 0.6618498462426318,
+  "transfer": 0.9098454721889073,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.2161,
+   1.474
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 1,
+  "method": "FLEX",
+  "score": 0.5574192127604183,
+  "transfer": 0.8143322987965179,
+  "features": [
+   "distance_to_goal"
+  ],
+  "sources": [
+   "builtin"
+  ],
+  "theta": [
+   -0.1119
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 2,
+  "method": "before",
+  "score": 0.7054116255251646,
+  "transfer": 0.26087003662495606,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.256,
+   0.2955
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 2,
+  "method": "FLEX",
+  "score": 1.0,
+  "transfer": 1.0,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -1.3543,
+   10.8397
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 3,
+  "method": "before",
+  "score": 0.9350110185786761,
+  "transfer": 0.7385329351000132,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.1034,
+   -0.1462
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 3,
+  "method": "FLEX",
+  "score": 0.66884037128596,
+  "transfer": 0.7945201233284782,
+  "features": [
+   "distance_to_goal",
+   "distance_to_stove"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.1091,
+   10.4365
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 4,
+  "method": "before",
+  "score": 0.9999999999999996,
+  "transfer": 0.8141171004734014,
+  "features": [
+   "distance_to_goal",
+   "distance_to_fridge"
+  ],
+  "sources": [
+   "builtin",
+   "builtin"
+  ],
+  "theta": [
+   -0.9107,
+   12.1144
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0
+ },
+ {
+  "world": "kitchen",
+  "scenario": "All Three",
+  "seed": 4,
+  "method": "FLEX",
+  "score": 0.9999999999999996,
+  "transfer": 1.0000000000000002,
+  "features": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ],
+  "sources": [
+   "builtin",
+   "template"
+  ],
+  "theta": [
+   -0.8519,
+   7.431
+  ],
+  "error": null,
+  "fallbacks": 0,
+  "dropped": 0,
+  "expected": [
+   "distance_to_goal",
+   "distance_to_heat_source"
+  ]
+ }
+]

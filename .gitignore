@@ -10,3 +10,6 @@ report/
 
 # editor settings
 .vscode/
+
+# recorded demo videos (shared separately)
+sim/videos/

@@ -1,5 +1,4 @@
 import numpy as np
-
 from flex import irl
 from flex.features import distance_feature, feature_per_cell, feature_table, goal_feature
 from flex.scenarios import all_scenarios

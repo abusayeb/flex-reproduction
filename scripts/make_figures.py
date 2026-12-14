@@ -26,7 +26,7 @@ def load(name):
     return json.loads((RESULTS_DIR / name).read_text())
 
 def fig_example():
-    # ALGAE vs FLEX on kitchen Gen. Only, on the layout where ALGAE does worst
+    # ALGAE vs FLEX on ALGAE's worst Gen. Only layout
     rows = load('rq1_oracle_t0.0_d10.json')
     algae_rows = [r for r in rows if r['world'] == 'kitchen' and r['scenario'] == 'Gen. Only'
                   and r['method'] == 'ALGAE']
@@ -92,14 +92,14 @@ def fig_op_errors():
     fig.savefig(REPORT_DIR / 'fig_op_errors.png', dpi=220, bbox_inches='tight')
 
 def fig_delta():
-    # wrong decisions and questions asked as delta changes
+    # wrong decisions and questions vs delta
     rows = load('ext_oracle_overgeneralize_t0.0_d10.json')
     gaps, should_keep = [], []
     for r in rows:
         if r['method'] == 'FLEX-V':
             for check in r['verify']:
                 gaps.append(check['ll_general'] - check['ll_specific'])
-                should_keep.append(r['kind'] == 'standard')  # generalizing is right only in standard scenarios
+                should_keep.append(r['kind'] == 'standard')  # right only in standard scenarios
     gaps, should_keep = np.array(gaps), np.array(should_keep)
 
     deltas = np.linspace(0, 12, 121)

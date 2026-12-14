@@ -6,7 +6,7 @@ from flex.features import feature_table, property_of
 from flex.world import goal_index, start_index
 
 def bic_score(features, context):
-    # how well the features explain the demos, minus a penalty per feature
+    # demo fit minus a penalty per feature
     table = feature_table(features, context.env)
     _, log_likelihood = irl.learn_weights(table, context.demos, start_index(context.env), goal_index(context.env))
     return log_likelihood - 0.5 * table.shape[1] * np.log(len(context.demos))
@@ -21,7 +21,7 @@ def flex_v(features, context):
         specific_score = bic_score(specific, context)
         general_score = bic_score(general, context)
         if abs(general_score - specific_score) < DELTA:
-            # too close to call: ask the (simulated) user, who knows what they meant
+            # too close to call: ask the user
             keep = context.scenario.truth in (general_props - specific_props)
             decision = 'asked'
         else:

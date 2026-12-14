@@ -24,7 +24,7 @@ def expected(edit, scenario, before):
     return sorted(after)
 
 def is_contradictory(edit, scenario, context):
-    # Add says NO NEW FEATURE but names the missing object in its reason
+    # NO NEW FEATURE, yet the reason names the object
     if edit != 'add' or 'add' not in scenario.ops:
         return False
     for entry in context.log:
@@ -61,7 +61,7 @@ def main(llm='oracle', seeds=DEFAULT_SEEDS, temperature=0.0):
         errors = sum(r['error'] for r in trials)
         body.append([edit, f'{errors}/{len(trials)}', f'{errors / len(trials):.1%}', PAPER[edit]])
 
-    # count each kind of mistake, most common first
+    # mistakes by kind, most common first
     counts = {}
     for r in rows:
         if r['error']:

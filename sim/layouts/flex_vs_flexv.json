@@ -1,0 +1,128 @@
+{
+ "training": {
+  "type": "gridrobot",
+  "X": 9,
+  "Y": 9,
+  "starts": [
+   [
+    0,
+    4
+   ]
+  ],
+  "goals_pos": [
+   [
+    8,
+    4
+   ]
+  ],
+  "goals_color": "green",
+  "goals_type": "cross",
+  "objects1_pos": [
+   [
+    0,
+    8
+   ]
+  ],
+  "objects1_color": "blue",
+  "objects1_type": "fridge",
+  "objects1_property": [
+   "fridge",
+   "light_source",
+   "icy",
+   "stationary",
+   "appliance"
+  ],
+  "objects2_pos": [
+   [
+    4,
+    4
+   ]
+  ],
+  "objects2_color": "red",
+  "objects2_type": "stove",
+  "objects2_property": [
+   "stove",
+   "heat_source",
+   "metal",
+   "stationary",
+   "appliance"
+  ],
+  "objects3_pos": [
+   [
+    6,
+    6
+   ]
+  ],
+  "objects3_color": "orange",
+  "objects3_type": "kettle",
+  "objects3_property": [
+   "kettle",
+   "portable",
+   "heat_source",
+   "appliance"
+  ]
+ },
+ "new": {
+  "type": "gridrobot",
+  "X": 9,
+  "Y": 9,
+  "starts": [
+   [
+    1,
+    0
+   ]
+  ],
+  "goals_pos": [
+   [
+    6,
+    6
+   ]
+  ],
+  "goals_color": "green",
+  "goals_type": "cross",
+  "objects1_pos": [
+   [
+    5,
+    3
+   ]
+  ],
+  "objects1_color": "blue",
+  "objects1_type": "fridge",
+  "objects1_property": [
+   "fridge",
+   "light_source",
+   "icy",
+   "stationary",
+   "appliance"
+  ],
+  "objects2_pos": [
+   [
+    2,
+    6
+   ]
+  ],
+  "objects2_color": "red",
+  "objects2_type": "stove",
+  "objects2_property": [
+   "stove",
+   "heat_source",
+   "metal",
+   "stationary",
+   "appliance"
+  ],
+  "objects3_pos": [
+   [
+    4,
+    5
+   ]
+  ],
+  "objects3_color": "silver",
+  "objects3_type": "toaster",
+  "objects3_property": [
+   "toaster",
+   "heat_source",
+   "portable",
+   "appliance"
+  ]
+ }
+}

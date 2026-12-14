@@ -6,14 +6,14 @@ from flex.editing import Context
 from flex.features import feature_table
 from flex.world import goal_index, start_index
 
-def run_one(scenario, seed, method, method_name, llm, n_demos=N_DEMOS):
-    # demos -> edit the features -> learn weights -> plan -> score on this layout and on a new one
+def run_one(scenario, seed, method, method_name, llm, n_demos=N_DEMOS, code='llm'):
+    # demos -> edit -> learn -> plan -> score
     env = scenario.env(seed)
     start, goal = start_index(env), goal_index(env)
     reward = scenario.true_reward(env)
     demos = irl.sample_demos(reward, start, goal, n_demos, np.random.default_rng(DEMO_SEED_OFFSET + seed))
 
-    context = Context(env, llm, scenario, demos)
+    context = Context(env, llm, scenario, demos, code)
     features, error = scenario.initial_features(), None
     try:
         features = method(features, context)
@@ -25,7 +25,7 @@ def run_one(scenario, seed, method, method_name, llm, n_demos=N_DEMOS):
     path, _ = irl.best_path(table @ weights, start, goal)
     score = irl.normalized_reward(reward, path, start, goal)
 
-    # same features and weights on a new layout the robot has never seen
+    # same weights on an unseen layout
     new_env = scenario.new_env(seed)
     new_start, new_goal = start_index(new_env), goal_index(new_env)
     try:
@@ -50,7 +50,6 @@ def run_one(scenario, seed, method, method_name, llm, n_demos=N_DEMOS):
     }
 
 def mean_and_error(values):
-    # 'mean ± standard error'
     values = np.array(values, dtype=float)
     if len(values) == 0:
         return '-'

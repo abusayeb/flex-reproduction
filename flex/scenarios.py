@@ -1,4 +1,4 @@
-# The seven Table 1 scenarios, and the personal-preference ones used for FLEX-V.
+# The seven Table 1 scenarios, plus personal ones for FLEX-V.
 from dataclasses import dataclass
 from flex.config import GOAL_WEIGHT, HAZARD_WEIGHT, NEW_LAYOUT_SEED_OFFSET
 from flex.features import distance_feature, feature_per_cell, goal_feature
@@ -21,16 +21,16 @@ class Scenario:
     name: str
     ops: set
     initial: list
-    mentioned: str  # the object named in the correction
-    hazard: str  # the property the correction is really about
-    distractor: str  # the object Mask should drop
+    mentioned: str  # object named in the correction
+    hazard: str  # property the correction is really about
+    distractor: str  # object Mask should drop
     object_types: list
     truth: str  # what the true reward avoids
     correction: str
     instruction: str = INSTRUCTION
 
     def env(self, seed):
-        # the second hazard is only kept when Generalize (or a personal test) needs it
+        # keep the second hazard only if Generalize needs it
         env = make_env(self.world, seed)
         if 'generalize' in self.ops or 'personal' in self.ops:
             return env
@@ -43,7 +43,7 @@ class Scenario:
         return env
 
     def new_env(self, seed):
-        # a new layout where the second hazard is a type never seen (toaster / quicksand)
+        # unseen layout: the second hazard becomes a toaster / quicksand
         env = make_env(self.world, seed + NEW_LAYOUT_SEED_OFFSET)
         new_type, info = NEW_OBJECTS[self.world]
         for slot in range(1, 4):
@@ -78,7 +78,7 @@ def all_scenarios(worlds=('kitchen', 'lavaland')):
     return scenarios
 
 def personal_scenarios():
-    # the user means one object only, so generalizing to its property is wrong
+    # the user means one object, so generalizing is wrong
     scenarios = []
     for world, (thing, correction) in PERSONAL_CORRECTIONS.items():
         objects, hazard, _, distractor = WORLDS[world]

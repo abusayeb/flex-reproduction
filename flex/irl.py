@@ -1,5 +1,4 @@
-# Planning and MaxEnt IRL. A path has PATH_LENGTH cells and must end on the goal,
-# so both can be solved exactly by going backwards from the last step.
+# Planning and MaxEnt IRL, solved exactly by going backwards over a fixed-length path.
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import logsumexp
@@ -10,17 +9,17 @@ N_CELLS = GRID_SIZE * GRID_SIZE
 CAN_MOVE = move_table()
 
 def next_cell_values(values, blocked):
-    # row a, column b: the value of moving from a to b, or `blocked` if b can't be reached from a
+    # value of moving a -> b, or `blocked`
     return np.where(CAN_MOVE, values, blocked)
 
 def last_step_values(reward, goal, blocked):
-    # the path has to end on the goal
+    # must end on the goal
     values = np.full(N_CELLS, blocked)
     values[goal] = reward[goal]
     return values
 
 def best_path(reward, start, goal, worst=False):
-    # the path with the highest (or lowest) total reward, and that total
+    # best (or worst) path and its total reward
     blocked = np.inf if worst else -np.inf
     value = np.zeros((PATH_LENGTH, N_CELLS))
     next_cell = np.zeros((PATH_LENGTH, N_CELLS), dtype=int)
@@ -40,7 +39,7 @@ def best_path(reward, start, goal, worst=False):
     return path, value[0, start]
 
 def soft_values(reward, goal):
-    # like best_path, but a soft max (log-sum-exp) over the next cells instead of the max
+    # soft version of best_path (log-sum-exp)
     value = np.zeros((PATH_LENGTH, N_CELLS))
     value[-1] = last_step_values(reward, goal, -np.inf)
     for t in range(PATH_LENGTH - 2, -1, -1):
@@ -48,14 +47,14 @@ def soft_values(reward, goal):
     return value
 
 def move_probabilities(value, t):
-    # probs[a, b]: chance of moving from a to b at step t when p(path) ~ exp(reward)
+    # probs[a, b]: chance of a -> b at step t
     options = next_cell_values(value[t + 1], -np.inf)
     total = logsumexp(options, axis=1, keepdims=True)
-    total[np.isinf(total)] = 0  # cells that can't reach the goal in time; their probabilities stay 0
+    total[np.isinf(total)] = 0  # can't reach the goal in time
     return np.exp(options - total)
 
 def expected_visits(reward, start, goal, value=None):
-    # visits[t, cell]: chance of being in that cell at step t
+    # visits[t, cell]: chance of being there at step t
     if value is None:
         value = soft_values(reward, goal)
     visits = np.zeros((PATH_LENGTH, N_CELLS))
@@ -76,12 +75,12 @@ def sample_demos(reward, start, goal, n, rng):
     return demos
 
 def learn_weights(table, demos, start, goal, l2=1e-3):
-    # MaxEnt IRL: the weights that make the demos most likely. Returns (weights, log-likelihood).
+    # MaxEnt IRL: returns (weights, log-likelihood)
     n_features = table.shape[1]
     if n_features == 0:
         return np.zeros(0), -len(demos) * soft_values(np.zeros(N_CELLS), goal)[0, start]
 
-    # standardize the features so L-BFGS behaves; the weights are scaled back at the end
+    # standardize for L-BFGS; scaled back at the end
     mean, spread = table.mean(axis=0), table.std(axis=0)
     spread[spread < 1e-9] = 1.0
     scaled = (table - mean) / spread
@@ -112,7 +111,7 @@ def path_reward(reward, path):
     return total
 
 def normalized_reward(reward, path, start, goal):
-    # (R - worst) / (best - worst) under the true reward, so 1.00 is the best path
+    # (R - worst) / (best - worst); 1.00 is the best path
     _, best = best_path(reward, start, goal)
     _, worst = best_path(reward, start, goal, worst=True)
     if best <= worst:

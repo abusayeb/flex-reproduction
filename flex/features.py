@@ -6,7 +6,7 @@ from flex import world
 from flex.config import DISTANCE_CAP, GRID_SIZE
 from flex.world import all_cells, all_properties, get_objects_with_property
 
-# the only builtins the LLM's feature code may use
+# builtins allowed in LLM code
 SAFE_BUILTINS = {
     'abs': abs, 'min': min, 'max': max, 'len': len, 'range': range, 'float': float, 'int': int, 'sum': sum,
     'enumerate': enumerate, 'zip': zip, 'list': list, 'tuple': tuple, 'dict': dict, 'set': set,
@@ -25,13 +25,13 @@ def safe_import(name, *args, **kwargs):
         return np
     if name == 'math':
         return math
-    # the paper's code imports get_objects_with_property from its own package
+    # the paper's code imports this from its own package
     if name.endswith('env_utils') or name.startswith('flexible_features'):
         return world
     raise ImportError(f'import of {name!r} not allowed in feature code')
 
 def load_function(feature):
-    # run the feature's code and return its function: the one named like the feature, else the last one
+    # run the code; return the function named like the feature, else the last one
     allowed = dict(SAFE_BUILTINS)
     allowed['__import__'] = safe_import
     namespace = {'__builtins__': allowed, 'np': np, 'numpy': np, 'math': math,
@@ -47,7 +47,6 @@ def load_function(feature):
     raise ValueError('no function defined in feature code')
 
 def feature_per_cell(feature, env):
-    # the feature's value in each of the 81 cells
     function = load_function(feature)
     values = np.zeros(GRID_SIZE * GRID_SIZE)
     for index, (x, y) in enumerate(all_cells()):
@@ -58,14 +57,14 @@ def feature_per_cell(feature, env):
     return values
 
 def feature_table(features, env):
-    # one row per cell, one column per feature
+    # rows: cells, columns: features
     table = np.zeros((GRID_SIZE * GRID_SIZE, len(features)))
     for column, feature in enumerate(features):
         table[:, column] = feature_per_cell(feature, env)
     return table
 
 def is_additive(feature, env, per_cell):
-    # f(path) must equal the sum of f over its cells, otherwise one value per cell is not enough
+    # f(path) must be the sum over its cells
     rng = np.random.default_rng(0)
     function = load_function(feature)
     for _ in range(3):
@@ -113,7 +112,7 @@ def to_snake(text):
     return re.sub(r'[^a-z0-9]+', '_', text.lower())
 
 def property_in_name(name, env):
-    # the env property a feature name talks about; the longest match wins
+    # the env property a name refers to (longest match)
     name = to_snake(name)
     if 'goal' in name:
         return 'goal'
@@ -134,7 +133,7 @@ def template_feature(name, env):
     return distance_feature(prop)
 
 def property_of(feature, env):
-    # the property a feature measures: read from its code, else guessed from its name
+    # the property a feature uses: from its code, else its name
     found = re.findall(r'get_objects_with_property\(\s*[\'"]([^\'"]+)[\'"]', feature.code)
     if found:
         return found[0]

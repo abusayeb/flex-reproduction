@@ -14,7 +14,7 @@ LAVA_OBJECTS = {
     'swamp': {'color': 'brown', 'property': ['swamp', 'dangerous_terrain', 'wet', 'terrain']},
 }
 
-# the object that replaces the second hazard in the new layout
+# replaces the second hazard in the unseen layout
 NEW_OBJECTS = {
     'kitchen': ('toaster', {'color': 'silver', 'property': ['toaster', 'heat_source', 'portable', 'appliance']}),
     'lavaland': ('quicksand', {'color': 'yellow', 'property': ['quicksand', 'dangerous_terrain', 'sandy', 'terrain']}),
@@ -53,7 +53,7 @@ def all_cells():
     return cells
 
 def move_table():
-    # can_move[a, b] is True if the robot can go from cell a to cell b in one step (staying counts)
+    # can_move[a, b]: one step from a to b (staying counts)
     n_cells = GRID_SIZE * GRID_SIZE
     can_move = np.zeros((n_cells, n_cells), dtype=bool)
     for x, y in all_cells():
@@ -94,7 +94,7 @@ def make_env(world, seed):
     return env
 
 def list_objects(env):
-    # (type, properties, positions) for every object slot that is not empty
+    # (type, properties, positions) of each object
     objects = []
     for slot in range(1, 4):
         positions = env.get(f'objects{slot}_pos') or []
@@ -110,7 +110,7 @@ def all_properties(env):
     return properties
 
 def get_objects_with_property(prop, environment):
-    # the LLM's feature code calls this, so the name and arguments must stay as they are
+    # LLM code calls this; don't rename it
     prop = prop.lower().strip()
     if prop in ('goal', 'goals', environment.get('goals_type', '')):
         return [list(p) for p in environment['goals_pos']]
@@ -122,7 +122,7 @@ def get_objects_with_property(prop, environment):
     return found
 
 def env_description(env):
-    # the env text in every prompt; changing it would miss the LLM cache
+    # env text for the prompts; changing it breaks the cache
     lines = ['env:']
     for key, value in env.items():
         lines.append(f'  {key}: {value}')

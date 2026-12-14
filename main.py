@@ -1,6 +1,7 @@
-# Reruns the experiments in the report and checks every number against it.
+# Reruns the report's experiments and checks every number.
 #   python main.py            everything, about a minute
 #   python main.py table1     one part: basics, table1, op_errors, table2 or figures
+#   python main.py robot      the robot arm demo (options in sim/robot.py)
 import sys
 import time
 
@@ -25,7 +26,7 @@ def as_text(values, fmt):
 
 
 def check(label, got, want, fmt='{:.2f}', paper=''):
-    # compare with the number in the report, as printed
+    # compare with the report's number
     got_text, want_text = as_text(got, fmt), as_text(want, fmt)
     if paper:
         paper = f'{paper:<12}'
@@ -37,7 +38,7 @@ def check(label, got, want, fmt='{:.2f}', paper=''):
 
 
 def expect(label, value, ok, rule):
-    # for numbers that only need to fall in a range
+    # for numbers that only need a range
     result = 'ok' if ok else 'FAILED'
     print(f'  {label:<38}{value:<12}{result:<8}{rule}')
     if not ok:
@@ -49,7 +50,6 @@ def header(*columns):
 
 
 def mean_scores(rows, method, kind=None):
-    # mean score on the training layout and on the new layout
     train, new = [], []
     for r in rows:
         if r['method'] == method and (kind is None or r['kind'] == kind):
@@ -67,7 +67,7 @@ def error_rates(rows):
 
 
 def basics():
-    # IRL alone: with the right features the robot should be perfect, worse without them
+    # IRL alone: perfect with the right features, worse without
     demo_scores, ratios = [], []
     scores_by_features = {'right': [], 'goal only': [], 'stove': []}
     for scenario in all_scenarios():
@@ -117,7 +117,7 @@ def table1():
     rows_3_demos, _ = run_rq1.main(llm='oracle', demos=3)
     check('FLEX, 3 demos', mean_scores(rows_3_demos, 'FLEX'), (1.00, 0.93), paper='-')
 
-    # Generalize only matters in the scenarios that need it
+    # Generalize only matters where it's needed
     print('  Scenarios with Generalize, new layout:')
     for method, want in [('ALGAE', 0.86), ('FLEX', 0.99)]:
         new_scores = []
@@ -174,12 +174,17 @@ STEPS = {
 
 
 def main():
+    if sys.argv[1:2] == ['robot']:
+        # interactive, so not in the full run; needs pybullet
+        from sim.robot import main as robot
+        robot(sys.argv[2:])
+        return
     steps = sys.argv[1:]
     if not steps:
         steps = list(STEPS)
     for name in steps:
         if name not in STEPS:
-            sys.exit(f'unknown step {name!r}, choose from: {", ".join(STEPS)}')
+            sys.exit(f'unknown step {name!r}, choose from: {", ".join(STEPS)}, or robot')
 
     t0 = time.time()
     print('FLEX reproduction (Lee et al., CoRL 2026), 2D navigation')
